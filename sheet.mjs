@@ -1,0 +1,3 @@
+import { open } from './lib.mjs'; const o = await open('out/dev', { w: 1200, h: 1200, entry: 'src/turn.js' }); const t = Date.now(); const only = process.argv[2];
+const S = { front: { cam: [0, 1.15, 5.2], at: [0, .84, 0] }, q: { cam: [0, 1.15, 5.2], at: [0, .84, 0], s: { yaw: .7 } }, back: { cam: [0, 1.15, 5.2], at: [0, .84, 0], s: { yaw: 3.6 } }, low: { cam: [.7, .55, 2.6], at: [0, 1.12, 0], fov: 30, s: { yaw: -.35 } }, chest: { cam: [0, .8, 2.6], at: [0, .68, .3], fov: 24 } };
+for (const k in S) if (!only || only.split(',').includes(k)) await o.pg.evaluate((s, n) => window.shot(s, 128, n), S[k], k + '.png'); console.log((Date.now() - t) / 1000 + 's'); await o.close();
